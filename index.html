@@ -97,6 +97,12 @@
             }
         }
 
+        @media (prefers-reduced-motion: reduce) {
+          html {
+            animation: none;
+          }
+        }
+
 
         @keyframes r {
             to {
@@ -148,11 +154,12 @@
     </style>
 
     <script type="text/javascript">
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     /* we're in space now */
     // <![CDATA[
     var speed=40; // lower number for faster
     var warp=3; // from 1 to 10
-    var stars=300; // number of stars
+    var stars = reduceMotion.matches ? 0 :  300; // number of stars
     var colours=new Array("#60f", "#0f6", "#39f"); // colours of stars
     var position=-1; // set to '0' for foreground and '-1' for stars to appear in the background, behind text on the page
 
@@ -372,6 +379,7 @@
         const texts = ["mrrrp", "meow", "miau", "☆", "boop", "mrrow", "purr", "hiss", "roar", "mrr", "fucking dies"];
 
         document.onpointermove = e => {
+            if (reduceMotion.matches) return;
             if (Math.random() > .35) return;
 
             const star = document.createElement("span");
@@ -387,6 +395,7 @@
         };
 
         document.onclick = e => {
+            if (reduceMotion.matches) return;
             const word = document.createElement("span");
 
             word.className = "word";
