@@ -30,7 +30,8 @@ const webring = [
     'evan.lat',
     'blog.suwuako.com',
     'blueberrywren.dev',
-    'lemuel.dev'
+    'lemuel.dev',
+    'iamkneel.dev'
     // your site here!
 ]
 
