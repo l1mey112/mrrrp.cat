@@ -353,9 +353,56 @@
     <meta name="author" content="the mrrrp.cat enterprises">
 
     <!--# include virtual="/index_meta_embed" -->
+
+    <style>
+        #spinning-cat {
+            position: absolute;
+            width: 100px;
+            height: auto;
+            left: 0;
+            top: 0;
+            animation: spin 1s linear infinite;
+        }
+    
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
 </head>
 
 <body>
+    <img src="/media/happy-cat.gif" id="spinning-cat" aria-hidden="true">
+    <script>
+        // spinning cat handler
+        const spinning_cat = document.getElementById('spinning-cat')
+        let x = 0, y = 0;
+        // pixels per frame
+        let vx = 60, vy = 100;
+
+        function move() {
+            const maxX = window.innerWidth - spinning_cat.offsetWidth;
+            const maxY = window.innerHeight - spinning_cat.offsetHeight;
+
+            x += vx;
+            y += vy;
+
+            if(x <= 0 || x >= maxX) vx *= -1;
+            if(y <= 0 || y >= maxY) vy *= -1;
+
+            x = Math.max(0, Math.min(x, maxX));
+            y = Math.max(0, Math.min(y, maxY));
+
+            spinning_cat.style.left = `${x}px`;
+            spinning_cat.style.top = `${y}px`;
+
+            requestAnimationFrame(move);
+        }
+
+        move();
+    </script>
+
     <aside>
         <h2>mrrrp!</h2>
         <img src="/media/happy-cat.gif" alt="hapcat">
