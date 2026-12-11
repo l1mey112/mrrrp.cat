@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - run: nginx -t -q -p "$PWD/ngx" -c nginx.conf >/dev/null
-      - run: rsync -a --delete --exclude .git --exclude data --exclude logs ./ /srv/mrrrp.cat/
+      - name: sync
+        run: rsync -a --delete --exclude .git --exclude data --exclude logs ./ /srv/mrrrp.cat/
       - name: restart
-        run: sudo /run/current-system/sw/bin/systemctl restart nginx-mrrrp-cat.service
+        run: /run/current-system/sw/bin/systemctl restart nginx-mrrrp-cat.service
