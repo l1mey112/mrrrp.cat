@@ -1,0 +1,12 @@
+/* ic2 theme for Bootstrap 6. Bootstrap v6 lives in @layer, so this file wins without !important. */
+
+:root {
+    color-scheme: dark;     /* always dark; also covers markdown posts, which have no <html data-bs-theme> */
+    --bs-bg-body: #111;     /* the mrrrp.cat black */
+    --bs-fg-body: #fff;
+    --bs-body-font-family: "Comic Sans MS", "Comic Sans", sans-serif;
+}
+
+.container { max-width: 46rem; }    /* a reading column */
+
+img { max-width: 100%; }            /* markdown posts may contain wide images */
